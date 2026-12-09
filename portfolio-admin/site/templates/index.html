@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Hello, I am</p>
+    <h1>{{ site.name }}</h1>
+    <p class="role">{{ site.role }}</p>
+    <p>{{ site.tagline }}</p>
+    <div class="cta">
+      <a class="btn" href="{{ link('projects') }}">View Projects</a>
+      <a class="btn ghost" href="{{ link('contact') }}">Contact Me</a>
+    </div>
+  </div>
+  <div class="hero-img"><img src="{{ asset(site.photo) }}" alt="Portrait of {{ site.name }}"></div>
+</section>
+{% endblock %}

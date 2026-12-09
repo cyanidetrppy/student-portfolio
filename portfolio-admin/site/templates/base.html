@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} | {{ site.name }}</title>
+<meta name="description" content="Portfolio of {{ site.name }}, {{ site.role }}. {{ site.tagline }}">
+<link rel="stylesheet" href="{{ css }}">
+</head>
+<body{% if active == 'contact' %} class="page-contact"{% endif %}>
+<header class="nav">
+  <a class="brand" href="{{ link('index') }}">M.<span>Castro</span></a>
+  <nav>{% for p, label in nav %}<a href="{{ link(p) }}"{% if p == active %} class="active" aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer>&copy; 2026 {{ site.name }}</footer>
+</body>
+</html>

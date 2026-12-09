@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="contact" style="background-image:url('{{ asset(site.photo) }}')">
+  <div class="contact-text">
+    <h2>Contact me!</h2>
+    <p>Professional email</p>
+    <a class="mail" href="mailto:{{ site.email }}">{{ site.email }}</a>
+  </div>
+</section>
+{% endblock %}

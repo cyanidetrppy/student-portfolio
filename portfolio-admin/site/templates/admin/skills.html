@@ -1,0 +1,33 @@
+{% extends "admin/base.html" %}
+{% macro srow(s) %}
+<div class="row card grid4">
+  <label>Group<input name="group" maxlength="60" value="{{ s.group }}"></label>
+  <label>Skill<input name="name" maxlength="60" value="{{ s.name }}"></label>
+  <label>Level<select name="level">{% for l in levels %}<option{% if l == s.level %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></label>
+  <label>Bar % (0-100)<input type="number" name="percent" min="0" max="100" value="{{ s.percent }}"></label>
+  <button type="button" class="btn danger" data-remove>Remove</button>
+</div>
+{% endmacro %}
+{% macro nrow(n) %}
+<div class="row card">
+  <label>Group (must match a group name above)<input name="note_group" maxlength="60" value="{{ n.group }}"></label>
+  <label>Note<textarea name="note_text" rows="2" maxlength="500">{{ n.text }}</textarea></label>
+  <button type="button" class="btn danger" data-remove>Remove</button>
+</div>
+{% endmacro %}
+{% block content %}
+<h2>Edit Skills Page</h2>
+<p class="hint">Skills with the same group name appear together in one card.</p>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h3>Skills</h3>
+  <div id="skills">{% for s in d.skills %}{{ srow(s) }}{% endfor %}</div>
+  <template id="stpl">{{ srow({'group':'','name':'','level':'Moderate','percent':50}) }}</template>
+  <button type="button" class="btn ghost" data-add="#skills" data-tpl="#stpl">+ Add skill</button>
+  <h3 style="margin-top:2rem">Notes (shown under a group)</h3>
+  <div id="notes">{% for n in d.notes %}{{ nrow(n) }}{% endfor %}</div>
+  <template id="ntpl">{{ nrow({'group':'','text':''}) }}</template>
+  <button type="button" class="btn ghost" data-add="#notes" data-tpl="#ntpl">+ Add note</button>
+  <div class="actions"><button class="btn" type="submit">Save</button></div>
+</form>
+{% endblock %}

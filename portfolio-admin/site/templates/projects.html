@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section">
+  <h2>Project Showcase</h2>
+  <p class="sub">Project showcase using VMware</p>
+  <div class="projects">
+    {% for p in data.projects %}
+    <article class="project{% if loop.index is even %} reverse{% endif %}">
+      <figure>
+        {% if p.image %}<img src="{{ asset(p.image) }}" alt="Screenshot of {{ p.title }}" loading="lazy">{% endif %}
+        <figcaption>{{ p.caption }}</figcaption>
+      </figure>
+      <div class="info">
+        <h3>{{ loop.index }}. {{ p.title }}</h3>
+        <p><b>Purpose:</b> {{ p.purpose }}</p>
+        <p><b>Tools:</b> {{ p.tools }}</p>
+        <p><b>My contribution:</b> {{ p.contribution }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

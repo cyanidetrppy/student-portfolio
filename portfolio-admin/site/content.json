@@ -1,0 +1,105 @@
+{
+  "site": {
+    "name": "Matthew Angelo M. Castro",
+    "role": "3rd Year BSIT Student",
+    "tagline": "Networking & System Administration enthusiast.",
+    "email": "matt.castro23@yahoo.com",
+    "photo": "profile.jpg"
+  },
+  "about": [
+    {
+      "title": "Program",
+      "text": "I am a 3rd year Bachelor of Science in Information Technology (BSIT) student."
+    },
+    {
+      "title": "Technical Interests",
+      "text": "Networking and system administration, including Windows Server, DNS, and Active Directory."
+    },
+    {
+      "title": "Goal",
+      "text": "To comprehend networking and system administration conveniently and confidently."
+    },
+    {
+      "title": "Interests",
+      "text": "games, system units"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Languages & Web",
+      "name": "Python",
+      "level": "Beginner",
+      "percent": 50
+    },
+    {
+      "group": "Languages & Web",
+      "name": "HTML & CSS",
+      "level": "Beginner",
+      "percent": 50
+    },
+    {
+      "group": "Languages & Web",
+      "name": "JavaScript",
+      "level": "Beginner",
+      "percent": 50
+    },
+    {
+      "group": "Platforms & Tools",
+      "name": "VMware",
+      "level": "Beginner",
+      "percent": 50
+    }
+  ],
+  "notes": [
+    {
+      "group": "Platforms & Tools",
+      "text": "Applied in: I use VMware to build a Windows Server lab where I create Organizational Units (OUs) for specific fields. See the Projects page."
+    },
+    {
+      "group": "Platforms & Tools",
+      "text": "Applied in: Python and HTML/CSS power this portfolio itself (Flask, HTML templates and CSS)."
+    }
+  ],
+  "projects": [
+    {
+      "title": "DNS Zone Configuration",
+      "purpose": "Provide name resolution for the Corp.castrofeuc.com domain.",
+      "tools": "VMware, Windows Server, DNS Manager.",
+      "contribution": "Configured the forward lookup zone and created the host (A) and alias (CNAME) records for the router and gateway.",
+      "image": "vmware-dns-manager.jpg",
+      "caption": "Project showcase using VMware"
+    },
+    {
+      "title": "Connectivity Testing with Ping",
+      "purpose": "Verify that DNS names resolve and the router is reachable.",
+      "tools": "VMware, Windows Server, Command Prompt (ping).",
+      "contribution": "Ran ping tests on the router and gateway names and interpreted the results to troubleshoot.",
+      "image": "vmware-ping-test.jpg",
+      "caption": "Project showcase using VMware"
+    },
+    {
+      "title": "DNS Verification with nslookup",
+      "purpose": "Confirm reverse resolution of the router IP address.",
+      "tools": "VMware, Windows Server, nslookup.",
+      "contribution": "Queried 192.168.69.254 and validated that it resolves to the router host record.",
+      "image": "vmware-nslookup.jpg",
+      "caption": "Project showcase using VMware"
+    },
+    {
+      "title": "Active Directory Security Groups",
+      "purpose": "Organize users by field and control access by role.",
+      "tools": "VMware, Windows Server, Active Directory Users and Computers.",
+      "contribution": "Created OUs for specific fields and the HR-Staff and IT-Admin security groups.",
+      "image": "vmware-security-groups.jpg",
+      "caption": "Project showcase using VMware"
+    },
+    {
+      "title": "User Group Membership",
+      "purpose": "Assign users to the right groups for role-based access.",
+      "tools": "VMware, Windows Server, Active Directory.",
+      "contribution": "Added my user account to the IT-Admin group inside the ITFEUC OU and verified the membership.",
+      "image": "vmware-member-of.jpg",
+      "caption": "Project showcase using VMware"
+    }
+  ]
+}

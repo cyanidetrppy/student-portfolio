@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section">
+  <h2>Technical Skills</h2>
+  <div class="cards two">
+    {% for g in groups %}
+    <article class="card">
+      <h3>{{ g.title }}</h3>
+      {% for s in g.skills %}
+      <div class="skill"><span>{{ s.name }}</span><em>{{ s.level }}</em></div>
+      <div class="bar"><i style="width:{{ s.percent }}%"></i></div>
+      {% endfor %}
+      {% for n in g.notes %}<p class="link-note">{{ n }}</p>{% endfor %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

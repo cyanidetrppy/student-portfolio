@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+{% macro prow(p) %}
+<div class="row card">
+  <label>Title<input name="title" maxlength="100" value="{{ p.title }}"></label>
+  <label>Purpose<textarea name="purpose" rows="2" maxlength="400">{{ p.purpose }}</textarea></label>
+  <label>Tools<input name="tools" maxlength="300" value="{{ p.tools }}"></label>
+  <label>My contribution<textarea name="contribution" rows="3" maxlength="600">{{ p.contribution }}</textarea></label>
+  <label>Image caption<input name="caption" maxlength="100" value="{{ p.caption }}"></label>
+  <input type="hidden" name="image_existing" value="{{ p.image }}">
+  {% if p.image %}<img class="thumb" src="{{ url_for('static', filename='assets/' ~ p.image) }}" alt="Current image">{% endif %}
+  <label>{{ 'Replace image (optional)' if p.image else 'Upload image' }}<input type="file" name="image_file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+  <button type="button" class="btn danger" data-remove>Remove project</button>
+</div>
+{% endmacro %}
+{% block content %}
+<h2>Edit Projects</h2>
+<p class="hint">Do not upload screenshots that show passwords or private information.</p>
+<form method="post" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div id="list">{% for p in d.projects %}{{ prow(p) }}{% endfor %}</div>
+  <template id="tpl">{{ prow({'title':'','purpose':'','tools':'','contribution':'','caption':'Project showcase using VMware','image':''}) }}</template>
+  <div class="actions">
+    <button type="button" class="btn ghost" data-add="#list" data-tpl="#tpl">+ Add project</button>
+    <button class="btn" type="submit">Save</button>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+{% if default_pw %}<div class="flash error">You are still using the default password. <a href="{{ url_for('admin_password') }}">Change it now.</a></div>{% endif %}
+<div class="cards three">
+  <article class="card"><h3>About</h3><p>{{ d.about|length }} cards</p><a class="btn" href="{{ url_for('admin_about') }}">Edit</a></article>
+  <article class="card"><h3>Skills</h3><p>{{ d.skills|length }} skills</p><a class="btn" href="{{ url_for('admin_skills') }}">Edit</a></article>
+  <article class="card"><h3>Projects</h3><p>{{ d.projects|length }} projects</p><a class="btn" href="{{ url_for('admin_projects') }}">Edit</a></article>
+</div>
+{% endblock %}
